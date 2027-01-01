@@ -12,7 +12,13 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Pages\*" LogicalName="PrerollPlus.Pages.%(Filename)%(Extension)" />
-    <None Update="meta.json;logo.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="logo.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+
+  <!-- meta.json gets the version of the build. -->
+  <Target Name="WriteMeta" AfterTargets="Build">
+    <WriteLinesToFile File="$(OutDir)meta.json" Overwrite="true"
+                      Lines="$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/meta.json').Replace('{version}', '$(AssemblyVersion)').TrimEnd())" />
+  </Target>
 
 </Project>
