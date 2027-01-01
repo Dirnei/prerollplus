@@ -46,6 +46,16 @@ public sealed class PagesTests(JellyfinServer server) : IClassFixture<JellyfinSe
     }
 
     [Fact]
+    public async Task Plugin_list_shows_the_logo()
+    {
+        var pages = await Pages.OpenAsync(server, _admin);
+        var image = pages.Browser.WaitForResponseAsync(r => r.Url.Contains("/Plugins/6b0c3a527d0f4f0e9a3d2f6f4c1b8e57/", StringComparison.OrdinalIgnoreCase) && r.Url.EndsWith("/Image", StringComparison.Ordinal));
+        await pages.Browser.GotoAsync("/web/#/dashboard/plugins");
+        Assert.Equal(200, (await image).Status);
+        Assert.Equal("image/png", (await image).Headers["content-type"]);
+    }
+
+    [Fact]
     public async Task Rest_of_the_dashboard_looks_the_same()
     {
         var pages = await Pages.OpenAsync(server, _admin);

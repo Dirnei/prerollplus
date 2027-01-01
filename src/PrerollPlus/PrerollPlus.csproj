@@ -12,7 +12,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Pages\*" LogicalName="PrerollPlus.Pages.%(Filename)%(Extension)" />
-    <None Update="meta.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="meta.json;logo.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

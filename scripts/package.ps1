@@ -13,7 +13,7 @@ if ("$version" -ne $meta.version) { throw "meta.json says $($meta.version), but 
 
 if (Test-Path $folder) { Remove-Item $folder -Recurse }
 New-Item $folder -ItemType Directory | Out-Null
-foreach ($file in @('meta.json') + $meta.assemblies) { Copy-Item "$build/$file" $folder }
+foreach ($file in @('meta.json', $meta.imagePath) + $meta.assemblies) { Copy-Item "$build/$file" $folder }
 Copy-Item "$root/LICENSE" $folder
 
 # Not with Compress-Archive, which writes backslashes that Linux does not take for folders.

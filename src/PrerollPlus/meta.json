@@ -7,6 +7,7 @@
   "overview": "Plays a short clip before films and episodes",
   "description": "Plays a short clip before films and episodes. Every clip says itself when it plays.",
   "owner": "",
+  "imagePath": "logo.png",
   "autoUpdate": false,
   "assemblies": [ "PrerollPlus.dll", "PrerollPlus.Core.dll" ]
 }
