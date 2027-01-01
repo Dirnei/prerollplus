@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <!-- Jellyfin brings these itself; shipping them would clash with its own copies. -->
+    <PackageReference Include="Jellyfin.Controller" Version="[12.4.0]" ExcludeAssets="runtime" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PrerollPlus.Core\PrerollPlus.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Pages\*" LogicalName="PrerollPlus.Pages.%(Filename)%(Extension)" />
+    <None Update="meta.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

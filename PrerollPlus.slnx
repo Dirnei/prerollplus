@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PrerollPlus.Core/PrerollPlus.Core.csproj" />
+    <Project Path="src/PrerollPlus/PrerollPlus.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PrerollPlus.Tests/PrerollPlus.Tests.csproj" />
+  </Folder>
+</Solution>

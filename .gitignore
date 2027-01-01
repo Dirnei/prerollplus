@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+artifacts/
+
+# Local only: the clickable mockup with private clips and a library export.
+mockup/

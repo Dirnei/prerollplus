@@ -1,0 +1,12 @@
+{
+  "guid": "6b0c3a52-7d0f-4f0e-9a3d-2f6f4c1b8e57",
+  "name": "PrerollPlus",
+  "version": "0.1.0.0",
+  "targetAbi": "12.4.0.0",
+  "category": "General",
+  "overview": "Plays a short clip before films and episodes",
+  "description": "Plays a short clip before films and episodes. Every clip says itself when it plays.",
+  "owner": "",
+  "autoUpdate": false,
+  "assemblies": [ "PrerollPlus.dll", "PrerollPlus.Core.dll" ]
+}

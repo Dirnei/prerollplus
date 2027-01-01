@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <PackageReference Include="Microsoft.Playwright" Version="1.66.1" />
+    <PackageReference Include="Testcontainers" Version="4.17.0" />
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PrerollPlus.Core\PrerollPlus.Core.csproj" />
+    <!-- Only built, not referenced: the tests use the plugin through a running Jellyfin. -->
+    <ProjectReference Include="..\..\src\PrerollPlus\PrerollPlus.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="RepositoryRoot" Value="$(MSBuildThisFileDirectory)..\.." />
+    <AssemblyMetadata Include="PluginFolder" Value="$(MSBuildThisFileDirectory)..\..\src\PrerollPlus\bin\$(Configuration)\$(TargetFramework)" />
+  </ItemGroup>
+
+</Project>
